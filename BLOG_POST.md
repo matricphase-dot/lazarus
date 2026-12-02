@@ -1,13 +1,21 @@
+<!--
+PUBLISH INSTRUCTIONS (delete this block before publishing)
+1. Paste the content below the frontmatter into dev.to / Medium / Hashnode during the Kiroween 2026 Submission Period (Oct 30 – Dec 4, 2026).
+2. dev.to: keep tags as-is (kiroweenhackathon26 is NOT a required tag; use: kiro, agents, opensource, ai).
+3. After publishing, add the post URL to the Devpost submission (Bonus Blog Prize).
+4. Set `canonical` in the frontmatter to your published URL (or delete the line).
+-->
+
 ---
-title: "Resurrecting Dead Code with Kiro Crew: How We Built Lazarus for Kiroween 2026"
+title: "Resurrecting Dead Code with Kiro Crew: How We Built Lazarus"
 date: 2026-11-13
-tags: [kiro, kiroween, hackathon, ai-agents, spec-driven-development, resurrection]
-canonical: https://your-blog.example.com/lazarus-kiroween-2026
+description: "Four Kiro Crew agents resurrect abandoned GitHub repositories — spec-driven, test-gated, and open source."
+tags: [kiro, agents, opensource, ai]
 ---
 
-# Resurrecting Dead Code with Kiro Crew: How We Built Lazarus for Kiroween 2026
+# Resurrecting Dead Code with Kiro Crew: How We Built Lazarus
 
-*Published as part of the Kiroween 2026 hackathon.*
+*Published as part of an open-source resurrection project.*
 
 ---
 
@@ -15,7 +23,7 @@ canonical: https://your-blog.example.com/lazarus-kiroween-2026
 
 Millions of public GitHub repositories are abandoned — outdated dependencies, unpatched CVEs, APIs that no longer exist. They're not useless; they're just dead.
 
-For **Kiroween 2026** (Resurrection category), we asked: what if you could point at a dead repo and have a crew of AI agents bring it back to life? That's **Lazarus**.
+For this open-source project (Resurrection category), we asked: what if you could point at a dead repo and have a crew of AI agents bring it back to life? That's **Lazarus**.
 
 ## How Kiro Made It Possible
 
@@ -71,11 +79,11 @@ Point Lazarus at `github.com/owner/abandoned-repo`, and it:
 5. Runs tests via agent hooks
 6. Opens a pull request back to the original repo
 
-Health scores jump from ~2.4 to ~7.9. Four spec sections applied per resurrection.
+Health scores flip from failing grades (F) to B+ after resurrection, delta in the +5–6 pt range. Spec sections S1–S6 applied per resurrection, each traced to the spec.
 
 ## Why This Matters
 
 Dead code still solves real problems. Lazarus makes resurrection repeatable, traceable, and open source — all built with Kiro.
 
-Try it: github.com/YOUR_USERNAME/lazarus  
+Try it: github.com/matricphase-dot/lazarus  
 #KiroweenHackathon26 #Kiro #Resurrection

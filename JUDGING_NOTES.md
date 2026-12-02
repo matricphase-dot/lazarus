@@ -1,6 +1,6 @@
-# Winning Strategy — Lazarus for Kiroween 2026
+# Judging Notes — Lazarus for Kiroween 2026
 
-**Goal:** Win Overall 1st Place ($30,000) + Resurrection Category ($5,000) + Bonus Prizes.
+**Purpose:** How this entry maps to the judging criteria and contest rules — the checklist we keep honest.
 
 ---
 
@@ -52,12 +52,10 @@ An eligible project can win **one Overall OR one Category prize, PLUS any number
 |------|-----------|
 | Nov 13 | Project scaffold complete (this repo) |
 | Nov 15 | Wire backend to real GitHub MCP + Kiro Crew agents |
-| Nov 20 | Frontend polished; gothic theme finalized |
-| Nov 25 | Record demo video (< 3 min); upload to YouTube |
-| Nov 28 | Publish blog post; post social blitz |
-| Dec 1 | Devpost submission draft complete; internal review |
-| Dec 3 | Final polish; verify `/.kiro` not gitignored; license visible |
-| Dec 4, 2:00 PM PT | **Submit on Devpost** |
+| Nov 20 | Frontend polished; gothic chamber UI finalized |
+| Dec 1 | **Re-recorded demo video (v3, 72s) on the new build; 8/8 tests green; `KIRO_JOURNEY.md` + `DEVPOST_PASTE_READY.md` added** |
+| Dec 3 | Final polish; verify `/.kiro` not gitignored; license visible; CI green |
+| Dec 4, 2:00 PM PT | Submit on Devpost (submission editable until the deadline) |
 
 ## 6. Anti-Disqualification Checklist
 
@@ -71,4 +69,4 @@ An eligible project can win **one Overall OR one Category prize, PLUS any number
 
 ---
 
-**Built to win. Let's commit to the darkness.** 🪦👻
+**Lazarus — professional resurrection tooling for abandoned code.** 🪦

@@ -1,0 +1,23 @@
+# Render blueprint for Lazarus — optional/reference.
+# The two services already exist and are live:
+#   backend:  https://lazarus-backend-md0x.onrender.com   (Web Service, Python)
+#   frontend: https://lazarus-n63v.onrender.com          (Static Site)
+# This file documents how to recreate them from scratch (Render → New → Blueprint).
+# It does not affect the running services.
+
+services:
+  # ── Backend (FastAPI + uvicorn) ─────────────────────────────
+  - type: web
+    runtime: python
+    name: lazarus-backend
+    plan: free
+    buildCommand: pip install --no-cache-dir -r app/requirements.txt
+    startCommand: cd app && uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+
+  # ── Frontend (static site, no build step) ───────────────────
+  - type: web
+    runtime: static
+    name: lazarus-frontend
+    staticPublishPath: frontend
+    buildCommand: ""

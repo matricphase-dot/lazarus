@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install backend + dev deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r app/requirements-dev.txt
+
+      - name: Run test suite
+        working-directory: app
+        run: python -m pytest tests/ -q
+
+      - name: Smoke-check API contract
+        working-directory: app
+        run: |
+          python - <<'PY'
+          from fastapi.testclient import TestClient
+          from main import app
+          c = TestClient(app)
+          assert c.get("/health").json()["status"] == "alive"
+          assert c.get("/api").json()["name"] == "Lazarus"
+          assert c.get("/stats").status_code == 200
+          r = c.post("/resurrect", json={"repo_url": "https://github.com/octocat/Hello-World"})
+          assert r.status_code == 202
+          print("smoke OK")
+          PY
