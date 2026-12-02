@@ -43,6 +43,7 @@ An ICSE'25 study of 28,100 widely-used npm packages found **15% were abandoned w
 - **Autopsy report** — animated SVG health gauge, grade (F → B+), `+N pts` delta, cause-of-death chips, spec section chips (S1–S6) with agent owners.
 - **Tangible artifacts** — one-click `CHANGELOG.resurrection.md` download and a copy-to-clipboard resurrection summary.
 - **The Ledger** — every resurrection listed with before/after scores, grade transitions, spec badges, and PR links; searchable and filterable.
+- **Honest by design** — the autopsy is real GitHub data; PR creation is openly simulated in the public demo (no write-tokens in a public app), and the downloadable `CHANGELOG.resurrection.md` is the tangible proof artifact.
 - **Offline resilience** — if the API can't be reached (static host, cold-start, rate limit), the UI falls back to a fully client-side simulation so the demo never dead-ends.
 - **Ledger stats bar** — animated counters fed by `/stats` (resurrections run, PRs opened, avg health gained, CVE remediations).
 

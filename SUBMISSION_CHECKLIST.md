@@ -75,5 +75,5 @@
 - Render Start Command: `cd app && uvicorn main:app --host 0.0.0.0 --port $PORT`
 - Tests: `cd app && pip install -r requirements-dev.txt && pytest tests/ -q` → 8/8 pass (~1s)
 - New docs: `KIRO_JOURNEY.md` (how Kiro was used), `DEVPOST_PASTE_READY.md` (ready-to-paste DevPost copy mapped to official criteria)
-- New demo video: `lazarus-demo-v3.mp4` (72s, voiceover by project owner voice pick) — replaces previous YouTube upload
+- New demo video: `lazarus-demo-v4.mp4` (72s, voiceover by project owner voice pick) — replaces previous YouTube upload
 - Repo CI: `.github/workflows/ci.yml` (pytest on push)

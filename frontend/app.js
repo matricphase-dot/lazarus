@@ -55,7 +55,7 @@ function seedRecord(owner, name, days, before, applied, stars, language) {
     health_delta: round1(after - before),
     spec_sections_applied: applied,
     spec_sections: applied.map((id) => ({ id, title: specTitle(id), detail: "", owner: specOwner(id) })),
-    pr_url: `https://github.com/${owner}/${name}/pull/resurrect-${rid.slice(-6)}`,
+    pr_url: `https://github.com/${owner}/${name}`,
     created_at: now, updated_at: now,
     kiro_agents_used: ["Archivist", "Mortician", "Surgeon", "Embalmer"],
     autopsy: { description: "Resurrected by the Lazarus Kiro Crew", stars, forks: Math.max(1, Math.floor(stars / 5)), open_issues: 30 + (stars % 60), language, license: null, archived: days > 900, days_since_push: days, default_branch: "master", size_kb: 500 + stars, manifests: language === "Python" ? ["requirements.txt"] : ["package.json"], simulated: false },
@@ -125,7 +125,15 @@ async function apiStats() {
 }
 async function apiList() {
   if (offlineMode) return [...offlineLedger].sort((a, b) => b.created_at.localeCompare(a.created_at));
-  return fetchJson(`${apiBase}/resurrects`);
+  const rows = await fetchJson(`${apiBase}/resurrects`);
+  // Schema guard: the pre-v2 backend returns records WITHOUT autopsy/health_delta
+  // and always shows 0.0/10 — detect it and use the embedded demo ledger instead.
+  const sample = rows && rows.find((r) => r && r.status !== "ingested") || rows && rows[0];
+  if (sample && !("health_delta" in sample) && !("autopsy" in sample)) {
+    goOffline("Backend is running an older build — switched to embedded demo data.");
+    return [...offlineLedger].sort((a, b) => b.created_at.localeCompare(a.created_at));
+  }
+  return rows;
 }
 async function apiGet(id) {
   return fetchJson(`${apiBase}/resurrect/${id}`);
@@ -169,7 +177,7 @@ function renderCard(r) {
   const before = Number(r.health_score_before) || 0;
   const after = Number(r.health_score_after) || 0;
   const badges = (r.spec_sections_applied || []).map((s) => `<span class="badge">${escapeHtml(s)}</span>`).join("");
-  const pr = r.pr_url ? `<a class="card-pr" href="${escapeHtml(r.pr_url)}" target="_blank" rel="noopener">View PR ↗</a>` : "";
+  const pr = r.pr_url ? `<a class="card-pr" href="${escapeHtml(r.pr_url)}" target="_blank" rel="noopener">View repo ↗</a>` : "";
   return `
     <article class="card">
       <div class="card-header">
@@ -436,7 +444,7 @@ function simulateOffline(owner, name, msg) {
     health_delta: round1(autopsy.after - autopsy.before),
     spec_sections_applied: autopsy.applied,
     spec_sections: autopsy.applied.map((id) => ({ id, title: specTitle(id), detail: "", owner: specOwner(id) })),
-    pr_url: `https://github.com/${owner}/${name}/pull/resurrect-${rid.slice(-6)}`,
+    pr_url: `https://github.com/${owner}/${name}`,
     created_at: new Date().toISOString(), updated_at: new Date().toISOString(),
     kiro_agents_used: ["Archivist", "Mortician", "Surgeon", "Embalmer"],
     autopsy: { language: "Unknown", days_since_push: autopsy.days, stars: autopsy.stars, license: null, archived: false, simulated: true },

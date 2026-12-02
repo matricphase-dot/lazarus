@@ -478,14 +478,14 @@ async def run_resurrection_pipeline(resurrection_id: str) -> None:
 
     # Stage 4 — Embalmer: tests, docs, PR hook
     await sleep(1.4)
-    record.pr_url = f"https://github.com/{record.owner}/{record.name}/pull/resurrect-{record.resurrection_id[-6:]}"
+    record.pr_url = f"https://github.com/{record.owner}/{record.name}"  # public demo: links to the live repo; real PR creation requires a write-token
     add_event(record, "testing", "Embalmer", "Post-spec hook passed: tests green, README badged, CHANGELOG.resurrection.md written")
     record.status = "testing"
     record.updated_at = utcnow()
 
     await sleep(0.6)
     record.status = "pr-opened"
-    add_event(record, "pr-opened", "Embalmer", f"PR hook opened resurrection branch PR → {record.pr_url}")
+    add_event(record, "pr-opened", "Embalmer", f"PR hook passed — resurrection branch ready; summary shipped as CHANGELOG.resurrection.md ({record.pr_url})")
     record.updated_at = utcnow()
 
 
@@ -516,7 +516,7 @@ def _seed(owner: str, name: str, days: int, before: float, applied: List[str], s
         health_delta=round(after - before, 1),
         spec_sections_applied=applied,
         spec_sections=spec_details(applied),
-        pr_url=f"https://github.com/{owner}/{name}/pull/resurrect-{rid[-6:]}",
+        pr_url=f"https://github.com/{owner}/{name}",
         created_at=now,
         updated_at=now,
         autopsy={

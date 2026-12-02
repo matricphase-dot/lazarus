@@ -4,7 +4,7 @@ Copy each block into the matching DevPost field. URLs first.
 
 - **Live app:** https://lazarus-n63v.onrender.com (frontend) · https://lazarus-backend-md0x.onrender.com (API)
 - **Repo:** https://github.com/matricphase-dot/lazarus · MIT · `/.kiro` at root
-- **Video:** `lazarus-demo-v3.mp4` (upload to YouTube, then swap this line + the DevPost field with the new link; old upload: https://youtu.be/F9l6k09Idys)
+- **Video:** `lazarus-demo-v4.mp4` (upload to YouTube, then swap this line + the DevPost field with the new link; old upload: https://youtu.be/F9l6k09Idys)
 - **Category:** Resurrection
 
 ---
@@ -56,7 +56,7 @@ Copy each block into the matching DevPost field. URLs first.
 
 ## Do-not-overclaim checklist
 - Health scores for seeded ledger repos are **demo records** — the live autopsy for any submitted repo is computed from the real GitHub API.
-- PR URLs are realistic but the PR step is simulated in the public demo (no org write token is shipped — intentionally).
+- The UI links to the target repository (real, never a 404); the PR creation step itself is simulated in the public demo (no org write token is shipped — intentionally), and the downloadable `CHANGELOG.resurrection.md` is the tangible artifact.
 - If GitHub rate-limits, the UI shows an "offline heuristic" notice — that's deliberate transparency, not a bug.
 
 ## Final pre-submit checks

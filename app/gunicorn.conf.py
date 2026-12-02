@@ -1,4 +1,4 @@
-"""Gunicorn config — used automatically when the start command is
+"""Gunicorn config - used automatically when the start command is
 `gunicorn main:app ...` (Render default). Forces the uvicorn ASGI worker
 so FastAPI runs correctly, binds to Render's $PORT, no manual dashboard
 changes needed."""

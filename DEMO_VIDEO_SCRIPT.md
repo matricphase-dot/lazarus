@@ -15,7 +15,7 @@
 | 0:45–1:10 | The product | Paste the repo URL into Lazarus. Click "Resurrect." Show the live pipeline panel: animated Archivist → Mortician → Surgeon → Embalmer stages with the streaming, timestamped agent log. |
 | 1:10–1:40 | The result | Show the autopsy report: animated SVG health gauge climbing, grade flip (F → B+), "+N pts" delta, cause-of-death list, spec section chips (S1–S6) with agent owners. Click "Download CHANGELOG.resurrection.md" to show a real artifact. |
 | 1:40–2:10 | Kiro under the hood | Screen-record Kiro IDE showing `/.kiro/specs/`, `/.kiro/hooks/`, `/.kiro/steering/`. Narrate: spec-driven development, agent hooks, steering docs. |
-| 2:10–2:35 | The PR | Show the GitHub PR opened by Lazarus with the resurrection summary template. Click through to the actual diff. |
+| 2:10–2:35 | The repo | Show the live autopsy report for the repo, then the downloadable `CHANGELOG.resurrection.md` and the repo link. |
 | 2:35–3:00 | Close | "Built with Kiro for Kiroween 2026. Resurrect dead code at [github]." End card. |
 
 ---
